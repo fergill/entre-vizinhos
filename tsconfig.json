@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": [
+      "@cloudflare/workers-types",
+      "node"
+    ],
+    "paths": {
+      "@catalog": [
+        "./src/views/Catalog.tsx"
+      ],
+      "@documents": [
+        "./src/views/Documents.tsx"
+      ]
+    },
+    "allowJs": true
+  },
+  "include": [
+    "src",
+    "demo/views",
+    "vite.config.ts",
+    "micro/*.ts"
+  ]
+}

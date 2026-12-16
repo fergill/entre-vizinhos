@@ -1,0 +1,61 @@
+{
+  "name": "entre-vizinhos",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "npm run build && npm run build:services && node micro/dev.mjs",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "npm run test:unit && npm run test:integration && npm run build:demo && playwright test && node --test --test-concurrency=1 tests/regression/*.test.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local --persist-to .local-state",
+    "bundle:worker": "wrangler deploy --dry-run --outdir .worker-build",
+    "package:pages": "npm run build && npm run bundle:worker && node scripts/package.mjs",
+    "prebuild": "node scripts/reader.mjs",
+    "build:demo": "vite build --mode visita",
+    "schema": "node scripts/schema.mjs",
+    "precheck": "npm run schema",
+    "prebundle:worker": "npm run schema",
+    "ci": "npm run test:unit && npm run ci:integration && playwright test && node --test --test-concurrency=1 tests/regression/*.test.mjs",
+    "verify": "node scripts/guard.mjs",
+    "demo": "vite --mode visita --host 127.0.0.1",
+    "verify:build": "node scripts/verify-build.mjs",
+    "test:integration": "npm run check && npm run build && npm run bundle:worker && node --test --test-concurrency=1 tests/integration/*.test.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "ci:integration": "npm run verify && npm run test:integration && npm run build:demo && npm run verify:build && node scripts/package.mjs && node micro/cloud.mjs check",
+    "test:functional": "npm run build && npm run bundle:worker && npm run build:demo && playwright test",
+    "dev:mvc": "node scripts/dev.mjs",
+    "predev:mvc": "npm run schema && node scripts/reader.mjs",
+    "build:services": "node micro/build.mjs",
+    "postbundle:worker": "npm run build:services",
+    "cloud:check": "npm run build && node micro/cloud.mjs check",
+    "cloud:init": "node micro/cloud.mjs init",
+    "cloud:config": "node micro/cloud.mjs config",
+    "cloud:deploy": "npm run verify && npm run build && node micro/cloud.mjs deploy",
+    "test:regression": "npm run build && npm run bundle:worker && node --test --test-concurrency=1 tests/regression/*.test.mjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/por": "1.0.0",
+    "lucide-react": "^1.31.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "esbuild": "0.27.3",
+    "miniflare": "4.20260515.0",
+    "typescript": "5.9.3",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  }
+}

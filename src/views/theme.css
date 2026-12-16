@@ -1,0 +1,543 @@
+:root {
+  --ink: #172b48;
+  --green: #235ad7;
+  --lime: #d8e6ff;
+  --pale: #f5f7fc;
+}
+body {
+  background: #f5f7fb;
+  --line: #dfe5ef;
+  --muted: #52647c;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+.ev-header,
+.ev-main,
+.ev-foot {
+  width: min(92%, 1220px);
+  max-width: 1220px;
+}
+.ev-header {
+  padding: 18px 0 15px;
+  gap: 12px;
+  border: 0;
+}
+.ev-header .logo {
+  color: white;
+  background: #235ad7;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+}
+.ev-header .brand {
+  gap: 9px;
+  color: #152747;
+  letter-spacing: -1.1px;
+  font-weight: 750;
+}
+.ev-header .brand-light {
+  font-weight: 550;
+  color: #235ad7;
+}
+.ev-header .brand small {
+  display: none;
+}
+.ev-header nav a {
+  font-weight: 550;
+  padding-inline: 11px;
+  border-radius: 10px;
+  color: #35465f;
+}
+.ev-header nav a[aria-current],
+.ev-header nav a:hover {
+  background: #e2ebff;
+  color: #1547bd;
+}
+.ev-header nav a:last-child {
+  background: white;
+  border: 1px solid #d6ddfb;
+  color: #433caf;
+}
+.ev-header nav a:last-child svg {
+  color: #554bce;
+}
+.ev-main {
+  padding: 8px 0 34px;
+}
+.ev-hero {
+  background: none;
+  color: var(--ink);
+  min-height: 0;
+  padding: 24px 0;
+  overflow: visible;
+  border-radius: 0;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid #dfe5ef;
+}
+.ev-hero > div:first-child {
+  width: auto;
+  min-width: 0;
+}
+.ev-hero .ev-kicker {
+  color: #5d708c;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ev-hero .ev-kicker:first-letter {
+  text-transform: uppercase;
+}
+.ev-hero h1 {
+  font: 740 clamp(31px, 3vw, 42px) / 1.15 system-ui;
+  letter-spacing: -0.05em;
+  margin: 8px 0 0;
+  color: #142744;
+}
+.ev-hero .ev-options {
+  margin: 0;
+  gap: 10px;
+}
+.ev-hero .button {
+  border-radius: 11px;
+  background: #215bdb;
+  color: white;
+  box-shadow: 0 3px 6px #2744a11a;
+  padding: 13px 18px;
+  font-size: 14px;
+  border: 1px solid #215bdb;
+}
+.ev-hero .button.outline {
+  color: #203759;
+  border-color: #dae1ed;
+  background: #fff;
+  box-shadow: none;
+}
+.ev-hero .button:hover {
+  background: #163da0;
+  color: #fff;
+}
+.ev-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.ev-metrics a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: white;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  padding: 21px 24px;
+  gap: 6px;
+  box-shadow: 0 3px 6px #0e326404;
+}
+.ev-metrics span {
+  font-weight: 550;
+  color: #51647f;
+}
+.ev-metrics strong {
+  font: 700 33px/1.2 system-ui;
+  letter-spacing: -1px;
+}
+.ev-metrics svg {
+  grid-row: 1/3;
+  grid-column: 2;
+  padding: 13px;
+  background: #e8efff;
+  color: #235ad7;
+  border-radius: 16px;
+  width: 52px;
+  height: 52px;
+}
+.ev-metrics a:nth-child(2) svg {
+  color: #c15b15;
+  background: #fff0df;
+}
+.ev-metrics a:nth-child(3) svg {
+  color: #07775e;
+  background: #dff7ee;
+}
+.ev-home {
+  gap: 18px;
+  margin: 20px auto;
+}
+.ev-home > section {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  overflow: hidden;
+  padding: 0 22px;
+}
+.ev-home .ev-section {
+  padding: 19px 0 17px;
+  margin: 0;
+  border-bottom: 1px solid #e6ebf2;
+}
+.ev-home .ev-section h2 {
+  color: #1b2c47;
+  font-size: 18px;
+}
+.ev-home .ev-section h2 svg {
+  display: none;
+}
+.ev-section a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #2459cf;
+  font-weight: 600;
+  font-size: 13px;
+}
+.ev-home .ev-list,
+.ev-home .ev-ticket,
+.ev-home .ev-notice,
+.ev-home .ev-empty {
+  border: none;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  margin: 0;
+}
+.ev-home .ev-ticket,
+.ev-home .ev-notice,
+.ev-home .ev-empty {
+  padding: 19px 0;
+}
+.ev-home .ev-note-link + .ev-note-link,
+.ev-home .ev-ticket + .ev-ticket {
+  border-top: 1px solid #e6ebf2;
+  margin: 0;
+}
+.ev-home .ev-ticket:hover h3,
+.ev-home .ev-note-link:hover h3 {
+  color: #235ad7;
+  text-decoration: underline;
+}
+.ev-home .ev-ticket h3,
+.ev-home .ev-notice h3 {
+  font-size: 16px;
+  color: #192f4e;
+  font-weight: 650;
+  margin: 8px 0 4px;
+  line-height: 1.4;
+}
+.ev-home .ev-notice p,
+.ev-home .ev-subject > span {
+  font-size: 14px;
+  color: #53657f;
+}
+.ev-home .ev-runtime small {
+  font-size: 12px;
+}
+.ev-home .ev-time {
+  font-size: 14px;
+  color: #934814;
+  background: #fff2e4;
+  font-variant-numeric: tabular-nums;
+}
+.ev-home .ev-badge.green {
+  background: #e6eeff;
+  color: #204dbc;
+}
+.ev-links {
+  gap: 14px;
+  margin: 18px auto;
+}
+.ev-links a {
+  grid-template-columns: 39px 1fr;
+  gap: 0 10px;
+  align-items: center;
+  padding: 17px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: none;
+}
+.ev-links a svg {
+  grid-row: span 2;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 11px;
+  margin: 0;
+  background: #edf2fc;
+  color: #3662b2;
+}
+.ev-links a b {
+  font-size: 15px;
+  align-self: end;
+}
+.ev-links a span {
+  font-size: 13px;
+  align-self: start;
+}
+.ev-links a:hover,
+.ev-metrics a:hover {
+  border-color: #9bb5ee;
+  box-shadow: 0 4px 12px #203a7d0d;
+}
+.ev-metrics a,
+.ev-links a {
+  transition:
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+.visita,
+.account-bar {
+  background: #142c50;
+  color: white;
+}
+.visita > div {
+  width: min(92%, 1220px);
+  max-width: 1220px;
+  padding: 3px 0;
+}
+.visita p,
+.visita button,
+.visita a {
+  font-size: 13px;
+  color: white;
+}
+.visita strong,
+.visita a {
+  color: white;
+}
+.visita button {
+  margin-left: 14px;
+  text-decoration: none;
+}
+.demo-profile article,
+.invoices {
+  box-shadow: 0 10px 40px #063c3910;
+}
+.demo-profile,
+.demo-profile a,
+.invoices {
+  color: #142c50;
+}
+.demo-profile article {
+  border-color: #dbe4f3;
+}
+.demo-profile button[aria-pressed='true'],
+.demo-profile article button {
+  background: #235ad7;
+}
+.ev-title h1,
+.invoices h1,
+.demo-profile h1 {
+  letter-spacing: -0.04em;
+}
+.login-wrap {
+  background: #edf3ff;
+  justify-items: center;
+  padding: 40px 18px;
+}
+.access-logo {
+  background: #235ad7;
+  color: #fff;
+}
+.ev-company,
+.ev-notice,
+.ev-list,
+.ev-reg,
+.ev-person,
+.ev-question,
+.ev-empty {
+  background: white;
+}
+.ev-header nav a:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #5581db;
+}
+@media (min-width: 861px) and (max-width: 1140px) {
+  .ev-header {
+    gap: 8px;
+  }
+  .ev-header nav a {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .ev-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .ev-header {
+    gap: 10px;
+    padding: 14px 0 7px;
+  }
+  .ev-header .brand {
+    font-size: 22px;
+  }
+  .ev-header nav {
+    gap: 3px;
+  }
+  .ev-header nav a,
+  .ev-header nav a:last-child {
+    font-size: 12px;
+    padding: 6px 1px;
+    border-radius: 10px;
+    min-height: 48px;
+    line-height: 1.2;
+  }
+  .ev-header nav a:last-child {
+    margin: 0;
+    font-size: 11px;
+  }
+  .ev-header nav a svg {
+    width: 18px;
+    height: 18px;
+  }
+  .ev-hero {
+    padding: 17px 0;
+  }
+  .ev-hero .ev-options {
+    gap: 8px;
+  }
+  .ev-metrics {
+    gap: 9px;
+  }
+  .ev-metrics a {
+    padding: 14px;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ev-metrics strong {
+    font-size: 25px;
+  }
+  .ev-metrics svg {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    border-radius: 9px;
+  }
+  .ev-metrics span {
+    font-size: 13px;
+  }
+  .ev-home {
+    margin-top: 14px;
+    gap: 14px;
+  }
+  .ev-home > section {
+    padding: 0 16px;
+  }
+  .ev-home .ev-section {
+    gap: 6px;
+  }
+  .ev-home .ev-section h2 {
+    font-size: 17px;
+  }
+  .ev-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ev-links a {
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+  }
+  .ev-links a span {
+    display: none;
+  }
+  .ev-links a b {
+    align-self: center;
+    font-size: 13px;
+  }
+  .visita p span {
+    display: none;
+  }
+  .visita button {
+    margin: 0;
+  }
+  .ev-links a svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    padding: 6px;
+  }
+}
+@media (max-width: 570px) {
+  .ev-hero .ev-options {
+    width: 100%;
+    display: flex;
+    flex-flow: row wrap;
+  }
+  .ev-hero .ev-options .button {
+    padding: 11px 9px;
+    font-size: 13px;
+    flex: 1 0 auto;
+    width: auto;
+    gap: 4px;
+  }
+  .ev-hero .button svg {
+    width: 16px;
+  }
+  .ev-metrics a {
+    padding: 11px;
+    border-radius: 13px;
+  }
+  .ev-metrics span {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .ev-metrics strong {
+    margin-top: auto;
+  }
+  .ev-home .ev-section a {
+    font-size: 12px;
+  }
+  .ev-home .ev-section a svg {
+    display: none;
+  }
+  .ev-home .ev-ticket {
+    gap: 6px;
+  }
+  .ev-header .logo {
+    width: 34px;
+    height: 34px;
+  }
+  .ev-hero h1 {
+    margin-top: 6px;
+  }
+  .ev-home .ev-section {
+    padding: 15px 0;
+  }
+  .ev-home .ev-ticket,
+  .ev-home .ev-notice {
+    padding: 14px 0;
+  }
+}
+@media (max-width: 370px) {
+  .ev-links a {
+    padding: 10px 6px;
+    gap: 3px;
+  }
+  .ev-metrics a {
+    padding: 9px;
+  }
+  .visita p,
+  .visita a,
+  .visita button {
+    font-size: 11px;
+  }
+  .ev-home .ev-section h2 {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ev-links a,
+  .ev-metrics a {
+    transition: none;
+  }
+}

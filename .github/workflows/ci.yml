@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  suites:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - title: Testes unitários
+            command: test:unit
+          - title: Regressão MVC e microsserviços
+            command: test:regression
+          - title: Integração, privacidade e compilação
+            command: ci:integration
+          - title: Funcionais no Chromium
+            command: test:functional
+    name: ${{ matrix.title }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Instalar Chromium
+        if: matrix.command == 'test:functional'
+        run: npx playwright install --with-deps chromium
+      - run: npm run ${{ matrix.command }}
