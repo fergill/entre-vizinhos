@@ -186,3 +186,36 @@ test('PDF individual disponível apenas à conta escolhida e à administração'
   await expect(admin.getByText('Fatura excluída.')).toBeVisible();
   expect((await resident.request.get(url)).status()).toBe(404);
 });
+
+test('ajuda no celular e no computador separa os canais da Lello e do portal', async ({ resident }) => {
+  for (const width of [320, 390, 861, 1141, 1251, 1360]) {
+    await resident.setViewportSize({ width, height: 850 });
+    await resident.getByRole('link', { name: 'Ajuda', exact: true }).click();
+    await expect(resident.getByRole('heading', { name: 'Central de ajuda' })).toBeVisible();
+    expect(await resident.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+  }
+  await resident.reload();
+  const search = resident.getByLabel('Buscar na ajuda');
+  await search.fill('assembleia');
+  await expect(resident.locator('details')).toHaveCount(1);
+  await search.fill('PRESTACAO');
+  await resident.getByText('Onde vejo a prestação de contas e os documentos?').click();
+  await expect(resident.getByText(/No app da Lello, selecione a unidade/)).toBeVisible();
+  await search.fill('xyz987');
+  await expect(resident.getByText(/Nenhum guia encontrado/)).toBeVisible();
+  await button(resident, 'Limpar busca').click();
+  await resident.getByText(/Como instalar o app/).click();
+  await expect(resident.getByRole('link', { name: /Android/ })).toHaveAttribute(
+    'href',
+    /^https:\/\/play\.google\.com\//,
+  );
+  await expect(resident.getByRole('link', { name: /iPhone/ })).toHaveAttribute(
+    'href',
+    /^https:\/\/apps\.apple\.com\//,
+  );
+  await resident.getByText('Como abrir e acompanhar um chamado?').click();
+  await resident.getByText('Ir para Chamados').click();
+  await expect(button(resident, 'Abrir chamado')).toBeVisible();
+});

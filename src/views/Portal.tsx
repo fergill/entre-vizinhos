@@ -45,6 +45,7 @@ import {
 import { api, Empty, Filters, StopWatch } from './shared';
 import { EditForm, TicketThread, type Edit } from './Forms';
 import { Documents, Upload, Questions } from '@documents';
+import { Help } from './Help';
 import Catalog from '@catalog';
 
 const menu = [
@@ -59,6 +60,7 @@ const menu = [
 ] as const;
 const route = () => {
   const hash = location.hash.slice(1).split('/')[0];
+  if (hash === 'ajuda') return hash;
   return hash === 'profissionais' || hash === 'como-funciona'
     ? 'indicacoes'
     : menu.some((m) => m[0] === hash)
@@ -659,6 +661,9 @@ export default function Portal({ name }: { name: string }) {
             <small>PORTAL DO MORADOR</small>
           </span>
         </a>
+        <a className="ev-help-link" href="#ajuda" aria-current={page === 'ajuda' ? 'page' : undefined}>
+          <MessageCircleQuestion size={17} /> Ajuda
+        </a>
         <nav aria-label="Portal">
           {menu.map(([key, label, Icon]) => (
             <a key={key} href={'#' + key} aria-current={page === key ? 'page' : undefined}>
@@ -672,13 +677,19 @@ export default function Portal({ name }: { name: string }) {
         <Catalog />
       ) : (
         <main className="ev-main">
-          {problem && (
+          {problem && page !== 'ajuda' && (
             <div className="error-box" role="alert">
               {problem}
               <button onClick={reload}>Tentar novamente</button>
             </div>
           )}
-          {data ? rows() : !problem && <p role="status">Carregando o portal…</p>}
+          {page === 'ajuda' ? (
+            <Help />
+          ) : data ? (
+            rows()
+          ) : (
+            !problem && <p role="status">Carregando o portal…</p>
+          )}
         </main>
       )}
       {page !== 'indicacoes' && (
